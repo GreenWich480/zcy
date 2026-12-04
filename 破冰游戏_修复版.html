@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>开学第一课·破冰游戏｜苏州大学</title>
+    <style>
+        :root{
+            --suda-red:#A51C2C;
+            --suda-red-deep:#7C1220;
+            --suda-red-soft:#F7E7E8;
+            --suda-gold:#C39A52;
+            --suda-gold-soft:#FBF3E2;
+            --ink:#2A2A2A;
+            --muted:#7C7168;
+            --paper:#FBF7F2;
+            --line:#EADFD6;
+            --ok:#2E7D5B;
+            --warn:#B26A00;
+        }
+        *{box-sizing:border-box;margin:0;padding:0;font-family:"Microsoft YaHei","PingFang SC",sans-serif;}
+        body{background:var(--paper);padding:0 0 40px;line-height:1.7;color:var(--ink);font-size:18px;}
+        .hero{background:linear-gradient(118deg,#7C1220 0%,#A51C2C 48%,#B9333F 78%,#C39A52 160%);color:#fff;padding:26px 24px 30px;position:relative;overflow:hidden;box-shadow:0 6px 22px #7C122033;}
+        .hero::after{content:"";position:absolute;right:-70px;top:-90px;width:340px;height:340px;border:2px solid #ffffff1f;border-radius:50%;box-shadow:0 0 0 28px #ffffff0a,0 0 0 56px #ffffff08;}
+        .hero-inner{max-width:1500px;margin:0 auto;display:flex;align-items:center;gap:26px;position:relative;z-index:1;flex-wrap:wrap;}
+        .mascot-wrap{width:168px;flex:0 0 168px;text-align:center;}
+        .mascot-wrap svg{width:168px;height:176px;filter:drop-shadow(0 8px 10px #4a0a1277);}
+        .mascot-name{margin-top:-6px;background:var(--suda-gold);color:#fff;border-radius:20px;display:inline-block;padding:2px 16px;font-size:15px;font-weight:bold;letter-spacing:2px;box-shadow:0 2px 8px #0003;}
+        .hero-copy{flex:1;min-width:320px;}
+        .hero-kicker{font-size:15px;letter-spacing:3px;color:#F4D9B0;margin-bottom:2px;}
+        h1{font-size:42px;letter-spacing:4px;margin:0;line-height:1.25;text-shadow:0 2px 6px #4a0a1266;}
+        .hero-sub{font-size:17px;color:#FBE9DC;margin-top:6px;letter-spacing:2px;}
+        .speech{margin-top:14px;background:#fff;color:var(--ink);border-radius:14px;padding:12px 18px;font-size:18px;max-width:660px;position:relative;box-shadow:0 4px 14px #4a0a1244;}
+        .speech::before{content:"";position:absolute;left:-9px;top:18px;border:10px solid transparent;border-right-color:#fff;border-left:0;}
+        .speech b{color:var(--suda-red);}
+        .hero-tip{font-size:14px;color:#F4D9B0;margin-top:8px;}
+        .seal{flex:0 0 auto;margin-left:auto;text-align:center;opacity:.92;}
+        .seal-circle{width:96px;height:96px;border:3px solid #ffffff88;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:13px;line-height:1.5;letter-spacing:1px;box-shadow:inset 0 0 0 5px #ffffff18;}
+        .seal-circle strong{font-size:19px;letter-spacing:3px;}
+        .wrap{max-width:1500px;margin:0 auto;padding:0 24px;}
+
+        .steps{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 20px;margin:20px 0 16px;box-shadow:0 2px 8px #0000000a;flex-wrap:wrap;}
+        .step{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:16px;transition:.25s;}
+        .step-no{width:30px;height:30px;border-radius:50%;background:#F0E9E2;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;font-weight:bold;font-size:15px;transition:.25s;}
+        .step.active{color:var(--suda-red);font-weight:bold;}
+        .step.active .step-no{background:var(--suda-red);color:#fff;box-shadow:0 0 0 5px var(--suda-red-soft);}
+        .step.done{color:var(--ok);}
+        .step.done .step-no{background:var(--ok);color:#fff;}
+        .step-line{height:2px;flex:1;min-width:22px;background:var(--line);border-radius:2px;}
+
+        .rule-block{background:#fff;border:1px solid var(--line);border-left:6px solid var(--suda-red);padding:14px 20px;border-radius:12px;margin-bottom:18px;font-size:16px;box-shadow:0 2px 8px #0000000a;}
+        .rule-block h4{margin-bottom:6px;color:var(--suda-red);font-size:19px;}
+        .rule-block ol{padding-left:24px;}
+
+        .container{display:grid;grid-template-columns:1fr 440px;gap:22px;align-items:start;}
+        .card{background:#fff;border-radius:14px;padding:22px;box-shadow:0 3px 14px #7C122012;border:1px solid var(--line);}
+        .card h2{color:var(--suda-red);border-bottom:2px solid var(--suda-red-soft);padding-bottom:10px;margin-bottom:16px;font-size:22px;display:flex;align-items:center;gap:8px;}
+        .info-line{margin:7px 0;font-size:19px;}
+        .num{color:var(--suda-red);font-weight:bold;font-size:22px;}
+        .badge{display:inline-block;background:var(--suda-red-soft);color:var(--suda-red-deep);border-radius:20px;padding:2px 12px;font-size:15px;margin-left:6px;font-weight:bold;}
+        .badge.gold{background:var(--suda-gold-soft);color:#8A631B;}
+        .badge.green{background:#E6F2EB;color:var(--ok);}
+        .btn-group{margin:16px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+        button{padding:11px 18px;border:none;border-radius:9px;font-size:17px;cursor:pointer;transition:.2s;font-weight:bold;}
+        button:disabled{opacity:.42;cursor:not-allowed;}
+        .btn-sm{background:var(--suda-red);color:white;box-shadow:0 3px 8px #A51C2C33;}
+        .btn-warning{background:var(--suda-gold);color:#fff;}
+        .btn-danger{background:#8C8C8C;color:white;}
+        .btn-export{background:#fff;color:var(--suda-red);border:2px solid var(--suda-red);}
+        .btn-feature{background:var(--suda-gold-soft);color:var(--suda-red-deep);border:2px solid var(--suda-gold);padding:10px 14px;font-size:18px;display:inline-flex;align-items:center;gap:8px;}
+        .btn-feature img{width:32px;height:32px;}
+        button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 5px 12px #0002;}
+        .input-wrap{margin:14px 0 6px;}
+        input[type="text"]{padding:10px 12px;font-size:18px;width:320px;border:2px solid var(--line);border-radius:8px;background:#FFFDFB;color:var(--ink);transition:.2s;}
+        input[type="text"]:focus{outline:none;border-color:var(--suda-red);box-shadow:0 0 0 4px var(--suda-red-soft);}
+        #userGuessInput{width:200px;font-size:20px;}
+        #answerInput{width:520px;font-size:18px;}
+        .help{font-size:15px;color:var(--muted);margin-top:6px;}
+        .help kbd{background:#F0E9E2;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;font-size:13px;}
+        .phase-hint{color:var(--suda-red-deep);font-size:16px;margin-top:8px;background:var(--suda-gold-soft);border-radius:8px;padding:6px 12px;display:inline-block;}
+        .chip{display:none;background:var(--ok);color:#fff;border-radius:20px;padding:4px 14px;font-size:16px;font-weight:bold;margin-left:8px;}
+        .chip.show{display:inline-block;}
+        .log-title{font-weight:bold;color:var(--suda-red);font-size:19px;margin:18px 0 8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+        .log{height:280px;overflow-y:auto;background:#FFFDFB;padding:12px 16px;border-radius:10px;font-size:17px;white-space:pre-wrap;line-height:1.7;border:1px solid var(--line);}
+        .log-item{padding:6px 0;border-bottom:1px dashed var(--line);word-break:break-word;}
+        .log-empty{color:var(--muted);font-size:16px;}
+        .question-box{background:linear-gradient(180deg,#FFF9EC,#FFF3D8);border:1px solid #EBD7A8;border-left:5px solid var(--suda-gold);padding:18px;border-radius:12px;margin-top:18px;}
+        .question-title{font-weight:bold;color:#8A631B;margin-bottom:8px;font-size:19px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+        #questionText{font-size:21px;line-height:1.8;min-height:62px;color:#4A3A20;}
+        .prev-question-box{background:#F5F2EE;border:1px solid var(--line);border-left:5px solid #B9B0A7;padding:12px 16px;border-radius:10px;margin-top:14px;font-size:16px;}
+        .prev-question-title{font-weight:bold;color:var(--muted);margin-bottom:4px;}
+        .attend-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:15px;}
+        .attend-bar .badge{background:#F0E9E2;color:#655C54;}
+        .hint{font-size:15px;color:var(--muted);background:var(--suda-gold-soft);padding:8px 10px;border-radius:8px;margin-bottom:8px;}
+        .student-list{height:560px;overflow-y:auto;padding:10px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:#FFFDFB;}
+        .student-item{padding:7px 9px;border-bottom:1px solid #F0E9E2;display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-radius:6px;}
+        .student-item.highlight{background:#FFE9A8;box-shadow:inset 0 0 0 2px var(--suda-gold);}
+        .student-item:hover{background:#FBF1F2;}
+        .stu-name{cursor:pointer;font-weight:bold;color:var(--suda-red-deep);}
+        .stu-name::before{content:"👤 ";font-size:14px;}
+        .stu-meta{color:#8A817A;font-size:14px;flex:1;}
+        .stu-cb-wrap{display:inline-flex;align-items:center;gap:3px;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:2px 7px;white-space:nowrap;color:#655C54;}
+        .stu-cb-wrap input{width:16px;height:16px;cursor:pointer;accent-color:var(--suda-red);}
+        .tag{font-size:13px;border-radius:5px;padding:1px 7px;margin-left:4px;}
+        .tag-leave{background:#E6F2EB;color:var(--ok);}
+        .tag-absent{background:#FBE3E5;color:var(--suda-red);}
+        .final-panel{grid-column:1/-1;background:#fff;border:1px solid var(--line);border-top:5px solid var(--suda-gold);padding:20px;border-radius:14px;display:none;}
+        .group-item{margin:8px 0;font-size:19px;}
+        .modal-mask{display:none;position:fixed;inset:0;background:#2A2A2A99;z-index:99;align-items:center;justify-content:center;padding:16px;}
+        .modal-mask.show{display:flex;}
+        .modal-card{background:#fff;padding:24px;border-radius:14px;width:520px;max-width:100%;box-shadow:0 12px 40px #0004;border-top:6px solid var(--suda-red);max-height:90vh;overflow-y:auto;}
+        .modal-card h3{margin:0 0 14px;font-size:21px;color:var(--suda-red);}
+        .modal-card label{display:inline-block;width:110px;}
+        .modal-card .help{margin:-6px 0 12px;}
+        .toast{position:fixed;top:18px;right:18px;z-index:200;background:var(--ink);color:#fff;border-radius:10px;padding:12px 18px;font-size:16px;box-shadow:0 8px 24px #0004;opacity:0;transform:translateY(-12px);transition:.25s;pointer-events:none;max-width:360px;}
+        .toast.show{opacity:1;transform:translateY(0);}
+        .toast.ok{background:var(--ok);}
+        .toast.warn{background:var(--warn);}
+        @media (max-width:1100px){
+            .wrap{padding:0 14px;}
+            .hero{padding:20px 14px 24px;}
+            h1{font-size:32px;}
+            .seal{display:none;}
+            .container{grid-template-columns:1fr;}
+            .student-list{height:420px;}
+            #answerInput{width:100%;max-width:520px;}
+            .mascot-wrap{width:130px;flex-basis:130px;}
+            .mascot-wrap svg{width:130px;height:138px;}
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-inner">
+            <div class="mascot-wrap">
+                <svg id="mascotSvg" viewBox="0 0 220 230" xmlns="http://www.w3.org/2000/svg" aria-label="苏小猜吉祥物">
+                    <defs>
+                        <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#C7303A"/><stop offset="100%" stop-color="#8E1420"/>
+                        </linearGradient>
+                        <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#E7C77F"/><stop offset="100%" stop-color="#B98A3C"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M148 132 L202 94 L194 170 Z" fill="url(#bodyGrad)" stroke="#7C1220" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M158 132 L190 112 L186 152 Z" fill="#F0A6A6" opacity=".5"/>
+                    <path d="M62 140 Q26 150 38 180 Q58 174 72 158 Z" fill="url(#bodyGrad)" stroke="#7C1220" stroke-width="2.5"/>
+                    <ellipse cx="105" cy="128" rx="60" ry="58" fill="url(#bodyGrad)" stroke="#7C1220" stroke-width="3"/>
+                    <ellipse cx="105" cy="151" rx="39" ry="28" fill="#FBE9DC" opacity=".94"/>
+                    <text x="105" y="162" font-size="22" font-weight="bold" text-anchor="middle" fill="#A51C2C" opacity=".85">苏</text>
+                    <path d="M105 32 L167 63 L105 94 L43 63 Z" fill="#232B45" stroke="#151A2C" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M63 78 Q105 100 147 78 L147 90 Q105 112 63 90 Z" fill="#323C60"/>
+                    <path d="M167 63 L179 100" stroke="url(#goldGrad)" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="180" cy="104" r="6" fill="url(#goldGrad)"/>
+                    <g id="faceNormal">
+                        <circle cx="84" cy="119" r="10" fill="#fff"/><circle cx="86" cy="120" r="5" fill="#232B45"/>
+                        <circle cx="126" cy="119" r="10" fill="#fff"/><circle cx="128" cy="120" r="5" fill="#232B45"/>
+                        <path d="M96 142 Q105 150 114 142" stroke="#7C1220" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    </g>
+                    <g id="faceHappy" style="display:none">
+                        <path d="M75 121 Q84 109 93 121" stroke="#232B45" stroke-width="4" fill="none" stroke-linecap="round"/>
+                        <path d="M117 121 Q126 109 135 121" stroke="#232B45" stroke-width="4" fill="none" stroke-linecap="round"/>
+                        <path d="M94 139 Q105 155 116 139" stroke="#7C1220" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                    </g>
+                    <g id="faceThink" style="display:none">
+                        <circle cx="86" cy="119" r="9" fill="#fff"/><circle cx="88" cy="120" r="4.5" fill="#232B45"/>
+                        <path d="M118 120 Q126 115 134 120" stroke="#232B45" stroke-width="4" fill="none" stroke-linecap="round"/>
+                        <path d="M98 144 Q105 139 112 144" stroke="#7C1220" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    </g>
+                    <circle cx="70" cy="134" r="7" fill="#F08C8C" opacity=".4"/>
+                    <circle cx="140" cy="134" r="7" fill="#F08C8C" opacity=".4"/>
+                    <circle cx="178" cy="184" r="24" fill="url(#goldGrad)" stroke="#fff" stroke-width="3"/>
+                    <text x="178" y="195" font-size="28" font-weight="bold" text-anchor="middle" fill="#7C1220" id="badgeText">?</text>
+                </svg>
+                <div class="mascot-name">苏小猜</div>
+            </div>
+            <div class="hero-copy">
+                <div class="hero-kicker">SOOCHOW UNIVERSITY · 开学第一课</div>
+                <h1>破冰游戏</h1>
+                <div class="hero-sub">养天地正气 · 法古今完人</div>
+                <div class="speech" id="mascotSpeech">嗨，我是苏小猜！猜数字、点名字、抽问题，我全程陪你，随时给你提示～</div>
+                <div class="hero-tip">小提示：输入框按 Enter 就能提交；点名字前记得先猜中哦。</div>
+            </div>
+            <div class="seal">
+                <div class="seal-circle"><strong>苏大</strong><span>破冰课堂</span><span>SUDA 2026</span></div>
+            </div>
+        </div>
+    </header>
+
+    <div class="wrap">
+        <div class="steps" id="stepBar">
+            <div class="step" data-step="1"><span class="step-no">1</span><span>报数猜数字</span></div>
+            <div class="step-line"></div>
+            <div class="step" data-step="2"><span class="step-no">2</span><span>名单点同学</span></div>
+            <div class="step-line"></div>
+            <div class="step" data-step="3"><span class="step-no">3</span><span>选真心话/大冒险</span></div>
+            <div class="step-line"></div>
+            <div class="step" data-step="4"><span class="step-no">4</span><span>回答问题</span></div>
+        </div>
+
+        <div class="rule-block">
+            <h4>📋 怎么玩（苏小猜提示版）</h4>
+            <ol>
+                <li>在第 1 步的输入框里填一个<strong>当前区间内</strong>的整数，我会告诉你猜大还是猜小。</li>
+                <li>猜中后先在右侧名单<strong>点那位同学的名字</strong>——没来的勾"缺勤"记缺课，请假的勾"请假"提前标注。</li>
+                <li>点完名字再选<strong>真心话</strong>或<strong>大冒险</strong>，这时区间才会重置；换题最多 2 次。</li>
+                <li>回答完问题，本题自动收起，上一题我会一直留着给你看。不点名字也能直接回答。</li>
+            </ol>
+        </div>
+
+        <div class="container">
+            <div class="card">
+                <h2>🎮 猜数字交互面板</h2>
+                <div class="info-line">当前第 <span class="num" id="studentIndex">1</span> 位同学（剩余 <span class="num" id="remainingCount">0</span> 人）<span class="badge" id="roundBadge">第 1 轮</span></div>
+                <div class="info-line">已猜中 <span class="num" id="hitProgress">0/0</span> 个数字<span class="chip" id="selectedChip"></span></div>
+                <div class="info-line">当前范围：<span class="badge gold">[ <span id="low">1</span> , <span id="high">2029</span> ]</span></div>
+
+                <div class="input-wrap">
+                    <label for="userGuessInput">请猜数字：</label>
+                    <input id="userGuessInput" type="text" placeholder="输入当前区间内的整数" autocomplete="off">
+                    <button class="btn-sm" onclick="submitUserGuess()">🎲 猜一下</button>
+                    <div class="help">只能填当前区间内的整数；按 <kbd>Enter</kbd> 也能提交。</div>
+                    <div class="phase-hint" id="phaseHint"></div>
+                </div>
+
+                <div class="btn-group" id="typeBar">
+                    <button class="btn-feature" id="btnChooseTruth" onclick="chooseTruth()" title="抽取一道真心话题" disabled>💬 真心话 <img src="data:image/png;base64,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"></button>
+                    <button class="btn-feature" id="btnChooseDare" onclick="chooseDare()" title="抽取一个大冒险任务" disabled>🎲 大冒险 <img src="data:image/png;base64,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"></button>
+                    <button class="btn-warning" onclick="passQuestion()" title="最多换题 2 次">🔄 换题 <span id="passLeft">(还可换 2 次)</span></button>
+                    <button class="btn-sm" onclick="showStory()" title="全部猜完后生成课堂叙事">📖 游戏叙事</button>
+                </div>
+                <div class="help">💡 上面两个按钮要点中同学姓名后才会亮起来，这是为了防止跳步。</div>
+
+                <div class="question-box">
+                    <div class="question-title"><span>📝 本轮问题</span><span class="badge gold" id="questionType">尚未选择</span></div>
+                    <div id="questionText">等待猜中数字、点中同学姓名并选择真心话/大冒险后显示…</div>
+                    <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+                        <input id="answerInput" type="text" placeholder="填写同学的回答（不选名字也可以回答）" autocomplete="off">
+                        <button class="btn-sm" onclick="submitAnswer()">提交回答</button>
+                    </div>
+                    <div class="help">按 <kbd>Enter</kbd> 提交回答；提交后本题自动收起，上一题保留在下方。</div>
+                </div>
+
+                <div class="prev-question-box">
+                    <div class="prev-question-title">🕘 上一轮问题（一直保留显示）</div>
+                    <div id="prevQuestionText">暂无</div>
+                </div>
+
+                <div class="log-title"><span>📜 操作日志</span><span class="badge green">自动累积 · 始终显示在下方</span></div>
+                <div class="log" id="logBox"><div class="log-empty">游戏开始后，每一步都会记录在这里…</div></div>
+            </div>
+
+            <div class="card">
+                <h2>👨‍🎓 选修学生名单</h2>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+                    <button class="btn-sm" onclick="document.getElementById('studentFileInput').click()">📥 导入名单（Excel/CSV）</button>
+                    <input id="studentFileInput" type="file" accept=".xlsx,.xls,.csv" style="display:none" onchange="importStudents(this)">
+                    <button class="btn-danger" onclick="resetGame()">🔄 重置游戏</button>
+                </div>
+                <div style="margin-bottom:8px">
+                    <button class="btn-export" onclick="exportAbsenceList()" title="把勾了缺勤或请假的同学导出为表格">📤 导出缺勤 / 请假名单</button>
+                </div>
+                <div class="attend-bar" id="attendBar"></div>
+                <div class="hint">👆 点名字＝公布猜中同学；☑ 缺勤记为缺课，☑ 请假会在名字旁标注。勾完后可点上方按钮导出名单。表格列顺序：学号 / 姓名 / 专业。</div>
+                <div class="student-list" id="studentListBox"></div>
+            </div>
+
+            <div class="final-panel" id="finalPanel">
+                <h2>✅ 全部数字挑战完成！各组汇总</h2>
+                <div id="finalGroups"></div>
+                <p style="margin-top:12px;font-size:18px">课堂讨论：数字人文中，人、地、天如何构成知识网络？</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 弹窗①：设置报数范围 -->
+    <div class="modal-mask" id="rangeModal">
+        <div class="modal-card">
+            <h3>① 设置报数范围</h3>
+            <div class="help">先定一个总范围，后面所有预设数字都必须落在里面。</div>
+            <div class="input-wrap"><label for="rangeLowInput">下限 low：</label><input id="rangeLowInput" type="text" value="1"></div>
+            <div class="input-wrap"><label for="rangeHighInput">上限 high：</label><input id="rangeHighInput" type="text" value="2029"></div>
+            <div class="btn-group">
+                <button class="btn-sm" onclick="submitRange()">下一步：设置预设数字</button>
+                <button class="btn-danger" onclick="closeModals()">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 弹窗②：设置预设数字 -->
+    <div class="modal-mask" id="presetModal">
+        <div class="modal-card">
+            <h3>② 自定义组别名称与预设数字</h3>
+            <div class="help">数字用逗号或空格分隔；每组至少一个，且要在刚才的范围里。</div>
+            <div id="presetRows"></div>
+            <div class="btn-group">
+                <button class="btn-sm" onclick="addPresetRow()">＋ 增加一组</button>
+                <button class="btn-sm" onclick="submitPresets()">开始游戏</button>
+                <button class="btn-danger" onclick="closeModals()">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+<script>
+//三组数据（可被“预设数字”设置覆盖）
+let batches = [
+    {name:"第一组", nums:[11,33,420,520,45]},
+    {name:"第二组", nums:[44,5,1004,199]},
+    {name:"第三组", nums:[126,6,17,3]}
+];
+let studentData = [
+    {sid:"20264203026",name:"方李",major:"信息资源管理"},
+    {sid:"20264203027",name:"陈一帆",major:"信息资源管理"},
+    {sid:"20264203028",name:"董慧鑫",major:"信息资源管理"},
+    {sid:"20264203029",name:"刘学颐",major:"信息资源管理"},
+    {sid:"20264203030",name:"莫洋欣蕊",major:"信息资源管理"},
+    {sid:"20264203031",name:"屠媛媛",major:"信息资源管理"},
+    {sid:"20264203032",name:"刘赞文",major:"信息资源管理"},
+    {sid:"20264203033",name:"高橙",major:"信息资源管理"},
+    {sid:"20264203034",name:"娄贺鑫",major:"信息资源管理"},
+    {sid:"20264203035",name:"唐晓妍",major:"信息资源管理"},
+    {sid:"20264203036",name:"陈晨",major:"信息资源管理"},
+    {sid:"20265203032",name:"刘贤贇",major:"图书情报"},
+    {sid:"20265203033",name:"刘一丹",major:"图书情报"},
+    {sid:"20265203034",name:"邱芷霖",major:"图书情报"},
+    {sid:"20265203035",name:"潘泽鑫",major:"图书情报"},
+    {sid:"20265203036",name:"于子轩",major:"图书情报"},
+    {sid:"20265203037",name:"岳非",major:"图书情报"},
+    {sid:"20265203038",name:"占磊",major:"图书情报"},
+    {sid:"20265203039",name:"顾婧怡",major:"图书情报"},
+    {sid:"20265203040",name:"袁帅",major:"图书情报"},
+    {sid:"20265203041",name:"吴亿玮",major:"图书情报"},
+    {sid:"20265203042",name:"周梦菲",major:"图书情报"},
+    {sid:"20265203043",name:"丁奕",major:"图书情报"},
+    {sid:"20265203044",name:"李如清",major:"图书情报"},
+    {sid:"20265203045",name:"王音奇",major:"图书情报"},
+    {sid:"20265203046",name:"许文杰",major:"图书情报"},
+    {sid:"20265203047",name:"李文涵",major:"图书情报"},
+    {sid:"20265203048",name:"尹一凡",major:"图书情报"},
+    {sid:"20265203049",name:"王泽琳",major:"图书情报"},
+    {sid:"20265203050",name:"张薛蓉",major:"图书情报"},
+    {sid:"20265203051",name:"彭星蕊",major:"图书情报"},
+    {sid:"20265203052",name:"潘昕予",major:"图书情报"},
+    {sid:"20265203053",name:"朱紫怡",major:"图书情报"},
+    {sid:"20265203054",name:"滕巍",major:"图书情报"},
+    {sid:"20265203055",name:"宋邢遥",major:"图书情报"},
+    {sid:"20265203056",name:"熊静婷",major:"图书情报"},
+    {sid:"20265203057",name:"许靖雯",major:"图书情报"},
+    {sid:"20265203058",name:"蒋庆霞",major:"图书情报"},
+    {sid:"20265203059",name:"张继元",major:"图书情报"},
+    {sid:"20265203060",name:"李卓柯",major:"图书情报"},
+    {sid:"20265203061",name:"许昊妍",major:"图书情报"},
+    {sid:"20265203062",name:"郭扬扬",major:"图书情报"},
+    {sid:"20265203063",name:"冯海花",major:"图书情报"},
+    {sid:"20265203064",name:"赵兴昊",major:"图书情报"}
+];
+
+const aron36 = [
+    "1. 如果可以随便选，你想和谁共进晚餐？","2. 你想成名吗？以什么方式？","3. 打电话前你会预演要说的话吗？为什么？",
+    "4. 对你来说，“完美的一天”是什么样？","5. 你上次独自唱歌是什么时候？对别人唱歌呢？","6. 如果你能活到90岁，你愿意保持30岁的心智还是身体？",
+    "7. 你对自己将如何死去有预感吗？","8. 说出三件你和对方看起来有共同点的事。","9. 人生中你最感激什么？",
+    "10. 如果你可以改变成长经历里的一件事，会是什么？","11. 用4分钟，尽可能详细地讲述你的人生故事。","12. 如果明天醒来你能获得一种新能力，你希望是什么？",
+    "13. 如果水晶球能告诉你真相，你最想知道什么？","14. 有没有一件事你一直想做，却还没做？为什么？","15. 你人生最大的成就是什么？",
+    "16. 一段友谊里你最看重什么？","17. 你最珍贵的记忆是什么？","18. 你最糟糕的记忆是什么？",
+    "19. 如果知道一年后会突然离世，你会改变现在的生活方式吗？为什么？","20. 友谊对你意味着什么？","21. 爱与喜欢在你生命里扮演什么角色？",
+    "22. 轮流说出你认为对方的优点，每人说5条。","23. 你的家人亲密温暖吗？童年是否比别人更快乐？","24. 你和母亲的关系怎么样？",
+    "25. 各自说一句关于自己的事实，假设对方是陌生人。","26. 分享一件尴尬的瞬间。","27. 你上一次在别人面前哭是什么时候？独自哭泣呢？",
+    "28. 告诉对方，你已经喜欢上他/她的哪一点。","29. 什么事情是严肃到不能开玩笑的？","30. 如果你今晚就要离世，没有机会和任何人告别，你最后悔没说什么？",
+    "31. 你的房子着火，救完亲人宠物，还能拿一件物品，拿什么？为什么？","32. 在所有家人中，谁的离去会让你最痛苦？为什么？",
+    "33. 分享一个你的私人难题，问问对方会怎么处理。","34. 告诉对方，你欣赏他/她身上的什么特质。","35. 讲一件你人生中很窘迫的事情。",
+    "36. 问对方一个私人问题，对方回答，然后交换。"
+];
+const proust = [
+    "1. 你认为理想的幸福是什么？","2. 你最大的痛苦是什么？","3. 你最希望拥有哪种才华？","4. 你最恐惧什么？","5. 你目前的心境怎样？",
+    "6. 你认为自己最伟大的成就是什么？","7. 你自己的哪个特点让你最觉得痛恨？","8. 你最喜欢的旅行是哪一次？","9. 你最痛恨别人的什么特点？",
+    "10. 你最珍惜的财产是什么？","11. 你最奢侈的是什么？","12. 你最喜欢的职业是什么？","13. 你对自己外表哪一点不满意？",
+    "14. 你最后悔的事情是什么？","15. 还在世的人中你最鄙视谁？","16. 你最喜欢男性身上的什么品质？","17. 你最喜欢女性身上的什么品质？",
+    "18. 你使用过最多的单词或者词语是什么？","19. 你最喜欢的座右铭？","20. 你希望以什么样的方式死去？","21. 何时何地让你感觉到最快乐？",
+    "22. 如果你可以改变你的家庭一件事，那会是什么？","23. 如果你能选择的话，你希望让什么重现？","24. 你的座右铭是什么？"
+];
+const allQuestionBank = [...aron36,...proust];
+const dareList = [
+    "分享一件最近让你感到快乐的小事","说出一门你感兴趣的数字人文研究方向","简单讲一个自己的小爱好",
+    "夸一夸身边一位同学","说一句对这门课的期待","模仿一个小表情，让大家猜情绪"
+];
+
+// ===== 游戏状态 =====
+let batchIdx = 0, targetList = [], currentTarget = null;
+let rangeLow = 1, rangeHigh = 2029, low = rangeLow, high = rangeHigh;
+let studentCounter = 1;
+let phase = "GUESSING";           // GUESSING / SELECT_NAME / CHOOSE_TYPE / QUESTION / FINISHED
+let allTargetsDone = false;
+let pendingWinnerName = "", highlightedName = "", currentQuestionType = "";
+let totalGuessed = 0, currentHitIndex = 0, roundHitCount = 0;
+let hitPending = false, passCount = 0;
+const MAX_PASS = 2;
+let hitRecords = [], currentRecord = null;
+
+// ===== 苏小猜 & 友好提示 =====
+const mascotTips = {
+    GUESSING:    {face:"normal", badge:"?",  text:"在区间里挑一个数报出来吧！我会告诉你大了还是小～"},
+    TOO_SMALL:   {face:"think",  badge:"↑",  text:"猜小啦！答案在更大的一边，往区间上半段试试。"},
+    TOO_BIG:     {face:"think",  badge:"↓",  text:"猜大啦！答案在更小的一边，往区间下半段找找。"},
+    SELECT_NAME: {face:"happy",  badge:"!",  text:"猜中啦！快在右侧名单点一下那位同学的名字～"},
+    CHOOSE_TYPE: {face:"happy",  badge:"★",  text:"接下来选真心话还是大冒险？选好我才重置区间哦。"},
+    QUESTION:    {face:"normal", badge:"💬", text:"问题来啦！回答完会自动收起，上一题我会一直留着。"},
+    FINISHED:    {face:"happy",  badge:"✓",  text:"全部完成！大家都很棒，点“重置游戏”可以再玩一轮。"}
+};
+function setMascot(state){
+    const tip = mascotTips[state] || mascotTips.GUESSING;
+    document.getElementById("mascotSpeech").innerHTML = "<b>苏小猜：</b>" + tip.text;
+    document.getElementById("badgeText").textContent = tip.badge;
+    ["faceNormal","faceHappy","faceThink"].forEach(id=>{
+        const el = document.getElementById(id);
+        if(el) el.style.display = (id === "face"+tip.face.charAt(0).toUpperCase()+tip.face.slice(1)) ? "" : "none";
+    });
+}
+let toastTimer = null;
+function showToast(msg, type){
+    const t = document.getElementById("toast");
+    if(!t) return;
+    t.textContent = msg;
+    t.className = "toast show" + (type ? " "+type : "");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>{ t.className = "toast"; }, 2600);
+}
+function updateSteps(){
+    const order = {GUESSING:1, SELECT_NAME:2, CHOOSE_TYPE:3, QUESTION:4, FINISHED:5};
+    const cur = order[phase] || 1;
+    document.querySelectorAll(".step").forEach(el=>{
+        const n = Number(el.getAttribute("data-step"));
+        el.classList.toggle("active", n === cur);
+        el.classList.toggle("done", n < cur);
+    });
+}
+
+// ===== 学生名单 =====
+function renderStudentList(){
+    const box = document.getElementById("studentListBox");
+    const scrollTop = box.scrollTop;
+    box.innerHTML = "";
+    studentData.forEach(s=>{
+        const div = document.createElement("div");
+        div.className = "student-item";
+        div.setAttribute("data-name", s.name);
+        if(s.name === highlightedName) div.classList.add("highlight");
+
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "stu-name";
+        nameSpan.textContent = s.name;
+        let tags = "";
+        if(s.leave)  tags += ' <span class="tag tag-leave">请假</span>';
+        if(s.absent) tags += ' <span class="tag tag-absent">缺勤</span>';
+        nameSpan.insertAdjacentHTML("beforeend", tags);
+        nameSpan.title = "点一下＝公布这位同学猜中了";
+        nameSpan.onclick = function(){ highlightStudent(s.name); announceWinner(s.name); };
+
+        const meta = document.createElement("span");
+        meta.className = "stu-meta";
+        meta.textContent = `｜${s.major}｜${s.sid}`;
+
+        const wrap = document.createElement("span");
+        wrap.className = "stu-cb-wrap";
+        const aLabel = document.createElement("span"); aLabel.textContent = "缺勤";
+        const absentCb = document.createElement("input");
+        absentCb.type = "checkbox"; absentCb.checked = !!s.absent; absentCb.title = "勾上记为缺课";
+        const lLabel = document.createElement("span"); lLabel.textContent = "请假";
+        const leaveCb = document.createElement("input");
+        leaveCb.type = "checkbox"; leaveCb.checked = !!s.leave; leaveCb.title = "勾上会在名字旁标注";
+        absentCb.onchange = ()=>{
+            s.absent = absentCb.checked;
+            if(s.absent && s.leave) s.leave = false;
+            logAttendance(s); renderStudentList(); updateRangeUi();
+        };
+        leaveCb.onchange = ()=>{
+            s.leave = leaveCb.checked;
+            if(s.leave && s.absent) s.absent = false;
+            logAttendance(s); renderStudentList(); updateRangeUi();
+        };
+        wrap.appendChild(aLabel); wrap.appendChild(absentCb);
+        wrap.appendChild(lLabel); wrap.appendChild(leaveCb);
+        div.appendChild(nameSpan); div.appendChild(meta); div.appendChild(wrap);
+        box.appendChild(div);
+    });
+    box.scrollTop = scrollTop;
+}
+function logAttendance(s){
+    if(s.absent){
+        addLog(`📛点名结果：${s.name} 没来，记为缺课（缺勤）`);
+        showToast(`${s.name} 已记为缺课`, "warn");
+    }else if(s.leave){
+        addLog(`📝出勤标注：${s.name} 请假，已在名字旁标注`);
+        showToast(`${s.name} 已标注请假`, "warn");
+    }else{
+        addLog(`✅出勤更新：${s.name} 恢复正常出勤`);
+        showToast(`${s.name} 恢复出勤`, "ok");
+    }
+}
+function importStudents(input){
+    const file = input.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    if(/\.csv$/i.test(file.name)){
+        reader.onload = e=> applyImportedRows(parseCsvText(e.target.result));
+        reader.readAsText(file, "utf-8");
+    }else{
+        if(typeof XLSX === "undefined"){
+            alert("Excel 解析库未加载（需联网加载一次）；也可改用 CSV 文件导入。");
+            input.value = ""; return;
+        }
+        reader.onload = e=>{
+            const wb = XLSX.read(new Uint8Array(e.target.result), {type:"array"});
+            const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], {header:1, defval:""});
+            applyImportedRows(rows);
+        };
+        reader.readAsArrayBuffer(file);
+    }
+    input.value = "";
+}
+function parseCsvText(text){
+    return text.split(/\r?\n/).filter(l=>l.trim()).map(l=>l.split(/[，,\t]/).map(c=>c.trim()));
+}
+function applyImportedRows(rows){
+    const body = rows.filter(r=>r.some(c=>String(c).trim()))
+                     .filter((r,i)=>!(i===0 && r.join("").includes("姓名")));
+    const imported = body.map(r=>({sid:String(r[0]??""), name:String(r[1]??r[0]??""), major:String(r[2]??""), absent:false, leave:false}))
+                         .filter(s=>s.name);
+    if(!imported.length){
+        alert("未解析到学生姓名，请检查表格列顺序（学号/姓名/专业）");
+        return;
+    }
+    studentData = imported;
+    renderStudentList(); updateRangeUi();
+    addLog(`📥已导入学生名单：共 ${imported.length} 人`);
+    showToast(`名单已导入：${imported.length} 人`, "ok");
+}
+
+//导出缺勤/请假名单为 CSV（带 BOM，Excel 打开不乱码）
+function exportAbsenceList(){
+    const list = studentData.filter(s=>s.absent || s.leave);
+    if(!list.length){
+        alert("当前没有缺勤或请假的同学");
+        showToast("名单里还没有缺勤或请假记录", "warn");
+        return;
+    }
+    const absentCount = list.filter(s=>s.absent).length;
+    const leaveCount  = list.filter(s=>s.leave).length;
+    const header = ["学号","姓名","专业","状态","说明"];
+    const rows = list.map(s=>[
+        s.sid || "", s.name || "", s.major || "",
+        s.absent ? "缺勤" : "请假",
+        s.absent ? "未到课，记为缺课" : "已提前请假"
+    ]);
+    const esc = v => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+    const csv = "\ufeff" + [header, ...rows].map(r=>r.map(esc).join(",")).join("\r\n");
+    try{
+        const blob = new Blob([csv], {type:"text/csv;charset=utf-8"});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        const d = new Date();
+        const stamp = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+        a.download = `缺勤请假名单_${stamp}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(()=>URL.revokeObjectURL(url), 1000);
+        addLog(`📤已导出缺勤/请假名单：共 ${list.length} 人（缺勤 ${absentCount} 人、请假 ${leaveCount} 人）`);
+        showToast(`已导出 ${list.length} 人（缺勤 ${absentCount} / 请假 ${leaveCount}）`, "ok");
+    }catch(err){
+        alert("导出失败，可能是浏览器限制。可改用复制功能或换一个浏览器再试。");
+        showToast("导出失败", "warn");
+    }
+}
+
+function highlightStudent(name){
+    highlightedName = name;
+    let found = false;
+    document.querySelectorAll(".student-item").forEach(el=>{
+        el.classList.remove("highlight");
+        if(el.getAttribute("data-name") === name){ el.classList.add("highlight"); el.scrollIntoView({behavior:"smooth",block:"nearest"}); found = true; }
+    });
+    return found;
+}
+
+// ===== 区间与进度 =====
+function initBatch(keepRange, skipRangeExtend){
+    const b = batches[batchIdx];
+    targetList = [...b.nums];
+    if(!keepRange){ low = rangeLow; high = rangeHigh; }
+    nextTarget(skipRangeExtend);
+}
+function nextTarget(skipRangeExtend){
+    if(targetList.length === 0){
+        batchIdx++;
+        if(batchIdx >= batches.length){
+            allTargetsDone = true;
+            addLog("🏁所有数字已猜完，请完成最后一位同学的问题后点击“重置游戏”开始新一轮");
+            updateRangeUi(); return;
+        }
+        initBatch(true, skipRangeExtend); return;
+    }
+    currentTarget = targetList[0];
+    if(!skipRangeExtend){
+        if(currentTarget < low){ low = currentTarget; addLog(`→区间向左扩展以包含本轮目标：[${low}, ${high}]`); }
+        else if(currentTarget > high){ high = currentTarget; addLog(`→区间向右扩展以包含本轮目标：[${low}, ${high}]`); }
+    }
+    updateRangeUi();
+}
+function updateRangeUi(){
+    const total = batches.reduce((s,b)=>s+b.nums.length,0);
+    document.getElementById("low").textContent = low;
+    document.getElementById("high").textContent = high;
+    document.getElementById("studentIndex").textContent = studentCounter;
+    document.getElementById("hitProgress").textContent = `${currentHitIndex}/${total}`;
+    document.getElementById("roundBadge").textContent = `第 ${Math.min(batchIdx+1, batches.length)} 轮`;
+    const absent = studentData.filter(s=>s.absent).length;
+    const leave  = studentData.filter(s=>s.leave).length;
+    const active = studentData.length - absent - leave;
+    document.getElementById("remainingCount").textContent = Math.max(0, active - (studentCounter - 1));
+    const bar = document.getElementById("attendBar");
+    if(bar){
+        bar.innerHTML = `<span class="badge green">在座 ${active} 人</span><span class="badge">缺勤 ${absent} 人</span><span class="badge">请假 ${leave} 人</span>`;
+    }
+    const chip = document.getElementById("selectedChip");
+    if(chip){
+        if(pendingWinnerName && (phase === "CHOOSE_TYPE" || phase === "QUESTION")){
+            chip.textContent = "已选中：" + pendingWinnerName;
+            chip.classList.add("show");
+        }else chip.classList.remove("show");
+    }
+    const passLeft = document.getElementById("passLeft");
+    if(passLeft) passLeft.textContent = `(还可换 ${Math.max(0, MAX_PASS-passCount)} 次)`;
+    const hints = {
+        GUESSING:    `第 ${studentCounter} 位同学，请在 [${low}, ${high}] 内报数`,
+        SELECT_NAME: "已猜中！请先在右侧名单点中猜中的同学姓名",
+        CHOOSE_TYPE: "已选中同学，请选择真心话或大冒险",
+        QUESTION:    "问题已显示，可以回答或换题；回答后问题自动收起",
+        FINISHED:    "本轮已全部完成，点击“重置游戏”开始新一轮"
+    };
+    document.getElementById("phaseHint").textContent = hints[phase] || "";
+    updateSteps();
+}
+function addLog(s){
+    const box = document.getElementById("logBox");
+    const empty = box.querySelector(".log-empty");
+    if(empty) empty.remove();
+    const item = document.createElement("div");
+    item.className = "log-item";
+    item.textContent = s;
+    box.appendChild(item);
+    while(box.children.length > 200) box.removeChild(box.firstChild);
+    box.scrollTop = box.scrollHeight;
+}
+
+// ===== 猜中后的流程 =====
+function announceWinner(name){
+    if(phase !== "SELECT_NAME"){
+        addLog(`👤${name}：当前不在“选名字”环节，请等同学猜中数字后再点名`);
+        showToast("请先猜中数字，再点同学名字", "warn");
+        return;
+    }
+    pendingWinnerName = name;
+    if(currentRecord) currentRecord.student = name;
+    phase = "CHOOSE_TYPE";
+    setTypeButtonsEnabled(true);
+    const total = batches.reduce((s,b)=>s+b.nums.length,0);
+    const msg = `🎉${name}同学，你是第 ${studentCounter} 位猜中的同学（本轮第 ${roundHitCount} 位猜中，总进度 ${currentHitIndex}/${total}）。请选真心话或大冒险！`;
+    addLog(msg);
+    showToast(`已选中 ${name}！请选择真心话或大冒险`, "ok");
+    setMascot("CHOOSE_TYPE");
+    updateRangeUi();
+}
+function setTypeButtonsEnabled(enabled){
+    document.getElementById("btnChooseTruth").disabled = !enabled;
+    document.getElementById("btnChooseDare").disabled  = !enabled;
+}
+function showQuestion(q, type){
+    document.getElementById("questionText").textContent = q;
+    document.getElementById("questionType").textContent = type === "truth" ? "💬 真心话" : "🎲 大冒险";
+    currentQuestionType = type;
+    if(currentRecord) currentRecord.content = q;
+    low = rangeLow; high = rangeHigh;
+    passCount = 0;
+    phase = "QUESTION";
+    setTypeButtonsEnabled(false);
+    addLog(`👉已选择${type === "truth" ? "真心话" : "大冒险"}，区间重置为：[${low}, ${high}]`);
+    showToast("题目已生成，区间已重置", "ok");
+    setMascot("QUESTION");
+    updateRangeUi();
+}
+function chooseTruth(){
+    if(phase !== "CHOOSE_TYPE"){
+        addLog("请先猜中数字并在右侧名单点中同学姓名，再选择真心话");
+        showToast("请先点中同学姓名", "warn"); return;
+    }
+    showQuestion("💬真心话："+allQuestionBank[Math.floor(Math.random()*allQuestionBank.length)], "truth");
+}
+function chooseDare(){
+    if(phase !== "CHOOSE_TYPE"){
+        addLog("请先猜中数字并在右侧名单点中同学姓名，再选择大冒险");
+        showToast("请先点中同学姓名", "warn"); return;
+    }
+    showQuestion("🎲大冒险："+dareList[Math.floor(Math.random()*dareList.length)], "dare");
+}
+function passQuestion(){
+    if(phase !== "QUESTION"){
+        addLog("请先完成猜中 → 点名字 → 选真心话/大冒险，再换题");
+        showToast("还没到换题环节", "warn"); return;
+    }
+    if(passCount >= MAX_PASS){
+        addLog(`该同学最多只能换题 ${MAX_PASS} 次，已用完`);
+        showToast("换题次数已用完", "warn"); return;
+    }
+    passCount++;
+    const q = currentQuestionType === "dare"
+        ? "🎲大冒险：" + dareList[Math.floor(Math.random()*dareList.length)]
+        : "💬真心话：" + allQuestionBank[Math.floor(Math.random()*allQuestionBank.length)];
+    document.getElementById("questionText").textContent = q;
+    if(currentRecord) currentRecord.content = q;
+    addLog(`🔄PASS ${passCount}/${MAX_PASS} 换题：${q}`);
+    showToast(`已换题，还可换 ${MAX_PASS-passCount} 次`);
+    updateRangeUi();
+}
+function isActiveQuestion(q){ return q && !/^等待|^本轮问题已/.test(q); }
+function closeQuestion(){
+    const q = document.getElementById("questionText").textContent;
+    if(isActiveQuestion(q)) document.getElementById("prevQuestionText").textContent = q;
+    document.getElementById("questionText").textContent = "本轮问题已结束，等待下一位猜中后显示…";
+    document.getElementById("questionType").textContent = "已结束";
+    if(phase === "QUESTION") phase = "GUESSING";
+}
+function submitAnswer(){
+    const v = document.getElementById("answerInput").value.trim();
+    if(!v){ alert("请先填写同学的回答（不选名字也可以回答）"); return; }
+    if(currentRecord) currentRecord.answer = v;
+    addLog(`✍️本轮回答：${v}`);
+    document.getElementById("answerInput").value="";
+    closeQuestion();
+    if(phase === "GUESSING") phase = allTargetsDone ? "FINISHED" : "GUESSING";
+    showToast("回答已记录，本题收起", "ok");
+    if(phase === "FINISHED") setMascot("FINISHED");
+    updateRangeUi();
+}
+function showStory(){
+    const total = batches.reduce((s,b)=>s+b.nums.length,0);
+    if(hitRecords.length < total){
+        alert(`还有数字未猜完（已完成 ${hitRecords.length}/${total}），请全部猜完后再生成叙事`);
+        return;
+    }
+    const lines = hitRecords.map((r,i)=>{
+        const content = r.content ? r.content : "（无题目）";
+        const answer = r.answer ? `｜回答：${r.answer}` : "";
+        return `${i+1}. ${r.group}｜数字${r.number}｜第${r.turn}位同学猜中｜${r.student||"（未公布）"}｜${content}${answer}`;
+    });
+    addLog("📖 游戏叙事：\n"+lines.join("\n"));
+    showToast("课堂叙事已生成，见日志区", "ok");
+}
+
+// ===== 自定义预设组别 =====
+const defaultPresetRows = [
+    {name:"第一组", nums:"11,33,420,520,45"},
+    {name:"第二组", nums:"44,5,1004,199"},
+    {name:"第三组", nums:"126,6,17,3"}
+];
+let presetRows = defaultPresetRows.map(r=>({...r}));
+function renderPresetRows(){
+    const box = document.getElementById("presetRows");
+    if(!box) return;   // 弹窗不存在时跳过，不能让名单渲染跟着中断
+    box.innerHTML = "";
+    presetRows.forEach((r,i)=>{
+        const wrap = document.createElement("div"); wrap.className = "input-wrap";
+        const nameInput = document.createElement("input");
+        nameInput.type="text"; nameInput.className="preset-name"; nameInput.value=r.name;
+        nameInput.placeholder="组别名称"; nameInput.style.width="140px";
+        const numsInput = document.createElement("input");
+        numsInput.type="text"; numsInput.className="preset-nums"; numsInput.value=r.nums;
+        numsInput.placeholder="数字，逗号分隔"; numsInput.style.width="260px";
+        wrap.appendChild(nameInput); wrap.appendChild(numsInput);
+        if(presetRows.length>1){
+            const del = document.createElement("button");
+            del.className="btn-danger"; del.textContent="×"; del.title="删除该组";
+            del.onclick=()=>{ syncPresetRows(); presetRows.splice(i,1); renderPresetRows(); };
+            wrap.appendChild(del);
+        }
+        box.appendChild(wrap);
+    });
+}
+function syncPresetRows(){
+    document.querySelectorAll("#presetRows .input-wrap").forEach((wrap,i)=>{
+        presetRows[i].name = wrap.querySelector(".preset-name").value.trim() || ("第"+(i+1)+"组");
+        presetRows[i].nums = wrap.querySelector(".preset-nums").value;
+    });
+}
+function addPresetRow(){
+    syncPresetRows();
+    presetRows.push({name:"第"+(presetRows.length+1)+"组", nums:""});
+    renderPresetRows();
+}
+function parseNums(text){ return text.split(/[，,\s]+/).map(s=>parseInt(s,10)).filter(n=>!isNaN(n)); }
+function openModal(id){ document.getElementById(id).classList.add("show"); }
+function closeModals(){ document.querySelectorAll(".modal-mask").forEach(m=>m.classList.remove("show")); }
+function submitRange(){
+    const lo = parseInt(document.getElementById("rangeLowInput").value.trim(),10);
+    const hi = parseInt(document.getElementById("rangeHighInput").value.trim(),10);
+    if(isNaN(lo)||isNaN(hi)||lo<1||lo>=hi){ alert("请输入有效范围：下限需为正整数且小于上限"); return; }
+    rangeLow = lo; rangeHigh = hi;
+    closeModals(); openModal("presetModal");
+    showToast("范围已设置，接着填各组数字");
+}
+function submitPresets(){
+    syncPresetRows();
+    const groups = presetRows.map(r=>({name:r.name, nums:parseNums(r.nums)}));
+    if(groups.some(g=>g.nums.length===0)){ alert("每组至少填写一个有效数字"); return; }
+    if(groups.some(g=>g.nums.some(n=>n<rangeLow||n>rangeHigh))){
+        alert(`预设数字需在报数范围 ${rangeLow}‑${rangeHigh} 之间`); return;
+    }
+    batches = groups;
+    closeModals();
+    addLog(`🎯报数范围：[${rangeLow}, ${rangeHigh}]；预设组别：${groups.map(g=>g.name+"["+g.nums.join(",")+"]").join(" ")}`);
+    renderFinalPanel(); startFreshGame();
+    showToast("新的一局开始啦！", "ok");
+}
+function renderFinalPanel(){
+    document.getElementById("finalGroups").innerHTML = batches.map((b,i)=>
+        `<div class="group-item">${b.name||("第"+(i+1)+"组")}：${b.nums.join("，")}</div>`
+    ).join("");
+}
+
+// ===== 报数 =====
+function submitUserGuess(){
+    if(phase === "FINISHED"){ addLog("🏁本轮游戏已结束，请点击“重置游戏”开始新一轮"); return; }
+    if(phase === "SELECT_NAME"){
+        addLog("请先点击右侧名单中猜中的同学姓名"); showToast("请先点中同学姓名", "warn"); return;
+    }
+    if(phase === "CHOOSE_TYPE"){
+        addLog("请先选择真心话或大冒险"); showToast("请先选题目类型", "warn"); return;
+    }
+    if(phase === "QUESTION") closeQuestion();
+    if(allTargetsDone){
+        addLog("🏁所有数字已猜完，请完成最后的问题后点击“重置游戏”开始新一轮");
+        updateRangeUi(); return;
+    }
+    const val = document.getElementById("userGuessInput").value.trim();
+    if(!val){ alert("请输入要猜的数字"); return; }
+    const num = Number(val);
+    if(!Number.isInteger(num) || num < low || num > high){
+        const m = `输入的数字必须在当前区间 ${low}‑${high} 之内，请重新输入`;
+        alert(m); showToast(m, "warn"); return;
+    }
+    hitPending = false;
+    document.getElementById("userGuessInput").value="";
+    let msg = `第${studentCounter}位同学报数：${num}`;
+    if(num < currentTarget){
+        const oldLow = low; low = num + 1;
+        msg += `；猜小了，答案更大。更新范围：[${oldLow}, ${high}] → [${low}, ${high}]`;
+        studentCounter++;
+        setMascot("TOO_SMALL"); showToast(`猜小啦！区间更新为 [${low}, ${high}]`);
+    }else if(num > currentTarget){
+        const oldHigh = high; high = num - 1;
+        msg += `；猜大了，答案更小。更新范围：[${low}, ${oldHigh}] → [${low}, ${high}]`;
+        studentCounter++;
+        setMascot("TOO_BIG"); showToast(`猜大啦！区间更新为 [${low}, ${high}]`);
+    }else{
+        totalGuessed++; currentHitIndex = totalGuessed; roundHitCount++;
+        hitPending = true; passCount = 0; pendingWinnerName = "";
+        phase = "SELECT_NAME";
+        currentRecord = {
+            group: batches[batchIdx].name || ("第"+(batchIdx+1)+"组"),
+            number: num, turn: studentCounter, roundHit: roundHitCount,
+            student:"", content:"", answer:""
+        };
+        hitRecords.push(currentRecord);
+        document.getElementById("answerInput").value="";
+        document.getElementById("questionText").textContent = "等待点中同学姓名并选择真心话/大冒险后显示…";
+        document.getElementById("questionType").textContent = "尚未选择";
+        setTypeButtonsEnabled(false);
+        studentCounter++;
+        const total = batches.reduce((s,b)=>s+b.nums.length,0);
+        msg += `；✅猜中！数字 ${num}（第 ${currentHitIndex}/${total} 个，本轮第 ${roundHitCount} 位猜中）。区间暂不重置，请先在右侧名单点中猜中的同学姓名`;
+        targetList.shift();
+        nextTarget(true);
+        setMascot("SELECT_NAME");
+        showToast(`猜中 ${num}！快去名单点同学名字`, "ok");
+    }
+    addLog(msg);
+    updateRangeUi();
+}
+function resetGame(){
+    document.getElementById("rangeLowInput").value = rangeLow;
+    document.getElementById("rangeHighInput").value = rangeHigh;
+    presetRows = batches.map(b=>({name:b.name||"组", nums:b.nums.join(",")}));
+    renderPresetRows(); openModal("rangeModal");
+}
+function startFreshGame(){
+    batchIdx = 0; studentCounter = 1; low=rangeLow; high=rangeHigh;
+    totalGuessed = 0; currentHitIndex = 0; roundHitCount = 0;
+    hitPending = false; passCount = 0; hitRecords = []; currentRecord = null;
+    phase = "GUESSING"; allTargetsDone = false;
+    pendingWinnerName = ""; highlightedName = ""; currentQuestionType = "";
+    document.getElementById("answerInput").value="";
+    document.getElementById("logBox").innerHTML='<div class="log-empty">游戏开始后，每一步都会记录在这里…</div>';
+    document.getElementById("questionText").textContent="等待猜中数字、点中同学姓名并选择真心话/大冒险后显示…";
+    document.getElementById("questionType").textContent="尚未选择";
+    document.getElementById("prevQuestionText").textContent="暂无";
+    document.querySelectorAll(".student-item").forEach(el=>el.classList.remove("highlight"));
+    document.getElementById("finalPanel").style.display="none";
+    setTypeButtonsEnabled(false);
+    addLog(`🎯本轮游戏开始｜预设区间：[${rangeLow}, ${rangeHigh}]，共 ${batches.length} 组 ${batches.reduce((s,b)=>s+b.nums.length,0)} 个数字`);
+    setMascot("GUESSING");
+    initBatch(); updateRangeUi();
+}
+
+window.onload = function(){
+    renderPresetRows();
+    renderStudentList();
+    renderFinalPanel();
+    initBatch();
+    setTypeButtonsEnabled(false);
+    setMascot("GUESSING");
+    updateRangeUi();
+
+    document.getElementById("userGuessInput").addEventListener("keydown", e=>{
+        if(e.key === "Enter"){ e.preventDefault(); submitUserGuess(); }
+    });
+    document.getElementById("answerInput").addEventListener("keydown", e=>{
+        if(e.key === "Enter"){ e.preventDefault(); submitAnswer(); }
+    });
+};
+</script>
+</body>
+</html>
